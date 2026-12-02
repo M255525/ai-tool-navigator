@@ -47,6 +47,7 @@ var T = [
   ['world-economy-globe', '世界經濟 3D 地圖', 'calc', '61 個經濟體 8 項指標的 3D 地球，看各國經濟與貿易夥伴', '世界 經濟 gdp 出口 國家 貿易'],
   ['staff-shift-planner', '員工排班表', 'calc', '排一週班表，自動排班並檢查勞基法工時、算加班費與人力成本', '排班 班表 輪班 工時 加班 例假 休息日 兼職 工讀 勞基法'],
   ['crowdfunding-reward-planner', '群眾募資回饋方案試算', 'calc', '群眾募資前先算：每檔回饋方案實拿多少、要募到多少才不虧、達標各賺多少', '群眾募資 集資 募資 回饋方案 早鳥 達標 平台抽成 預購 試水溫'],
+  ['shop-monthly-checkup', '開店後月度健檢', 'calc', '開店後每月填帳，用紅黃綠燈看食材、人事、租金比，對照開店前預估找出問題', '開店後 月報 健檢 營收 來客 客單價 坪效 食材比 人事比 租金比 損益兩平 回本 記帳'],
   // 發想與策略
   ['business-idea-generator', '商業創意產生器', 'idea', '用關鍵字組合出商業點子，並用五個構面評分', '點子 創意 商業點子 想創業 做什麼生意', 1],
   ['business-model-canvas-generator', '商業模式圖產生器', 'idea', '把想法整理成九宮格商業模式圖', '商業模式 bmc 九宮格 獲利模式'],
@@ -171,7 +172,7 @@ var GOALS = [
    tip:'貸款條件與利率以主管機關與銀行公告為準；營運計畫的數字要自己算過，不要直接用 AI 編的數字。',
    p:'我要申請台灣的微型創業鳳凰貸款，開的是【店型／產業】，在【縣市】，預計開辦費【金額】。請幫我列出營運計畫書要寫的段落，每段提醒我需要準備哪些真實數字，不要幫我編數字。'},
   {id:'shop', ic:'🏪', t:'開一家店', kw:'開店 開業 店面 開幕 營業登記 稅籍 開餐廳 開咖啡店 手搖 小吃 擺攤 選址 店址 開在哪',
-   steps:[['先在遊戲裡模擬開一次店', ['my-first-shop-sim']], ['挑地點：比區域、街區，再比候選店面', ['shop-site-selector']], ['看中要頂讓的店，估頂讓金值多少', ['shop-takeover-evaluator']], ['決定要加盟還是自己開', ['franchise-or-own-shop']], ['取店名，先篩商標與撞名', ['brand-name-checker']], ['試算能不能賺錢', ['restaurant-feasibility-calculator', 'restaurant-menu-mix-calculator']], ['算請人要花多少', ['employer-payroll-cost-calculator', 'staff-shift-planner']], ['排出登記到開幕的清單', ['shop-opening-checklist']], ['需要資金就看貸款', ['loan-eligibility-checker', 'phoenix-loan-generator']]],
+   steps:[['先在遊戲裡模擬開一次店', ['my-first-shop-sim']], ['挑地點：比區域、街區，再比候選店面', ['shop-site-selector']], ['看中要頂讓的店，估頂讓金值多少', ['shop-takeover-evaluator']], ['決定要加盟還是自己開', ['franchise-or-own-shop']], ['取店名，先篩商標與撞名', ['brand-name-checker']], ['試算能不能賺錢', ['restaurant-feasibility-calculator', 'restaurant-menu-mix-calculator']], ['算請人要花多少', ['employer-payroll-cost-calculator', 'staff-shift-planner']], ['排出登記到開幕的清單', ['shop-opening-checklist']], ['需要資金就看貸款', ['loan-eligibility-checker', 'phoenix-loan-generator']], ['開店後每月健檢，對照預估找問題', ['shop-monthly-checkup']]],
    tip:'法規門檻（稅籍、勞健保、食安）以開店前置清單的規則與主管機關公告為準。',
    p:'我想在【縣市】開一家【店型】，預算【金額】。請用條列幫我想：主要客群、每月固定成本有哪些、開幕前三個月要做的行銷。不確定的數字請標示【請查證】。'},
   {id:'cost', ic:'🧮', t:'算成本、毛利、損益兩平', kw:'成本 毛利 損益 損益兩平 利潤 定價 賺不賺 試算 打平 售價',
