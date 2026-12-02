@@ -30,6 +30,7 @@ var T = [
   ['employer-payroll-cost-calculator', '雇主人事成本試算', 'start', '算出勞健保、職災、勞退、補充保費、年終的真實人事成本', '人事成本 薪水 勞健保 請人 員工 勞退 薪資 加班'],
   ['my-first-shop-sim', '我的第一家店（開店經營模擬）', 'start', '在遊戲裡先開一次店：籌備 6 關、經營 12 個月，每關連到真實工具', '模擬 開店遊戲 經營 練習 創業遊戲'],
   ['franchise-or-own-shop', '加盟或自己開店評估', 'start', '加盟還是自己開？比較開辦資金、回本期、付給總部的錢，再逐條檢查加盟合約紅旗', '加盟 自己開 自創品牌 加盟金 權利金 保證金 回本 加盟合約 審閱期 總部'],
+  ['market-size-estimator', '市場規模估算', 'start', '用由上而下與由下而上估 TAM／SAM／SOM 並交叉核對，寫好計畫書市場段落', '市場規模 tam sam som 市場分析 sbir 營運計畫書 市場估算 由上而下 由下而上 商業計畫'],
   // 經營試算與分析
   ['restaurant-feasibility-calculator', '餐飲店經營評估試算', 'calc', '坪效、人事、食材成本與損益兩平，評估一家餐飲店能不能做', '餐廳 餐飲 損益 試算 開餐廳 坪效 成本'],
   ['restaurant-menu-mix-calculator', '餐飲菜單組合收支平衡計算機', 'calc', '每道菜的成本與毛利、菜單工程矩陣、要賣幾份才打平', '菜單 定價 毛利 餐點 損益兩平 叫貨'],
@@ -165,7 +166,7 @@ var genById = {}; GEN.forEach(function(g){ genById[g.id] = g; });
 /* 情境：我想…（步驟＝建議使用順序；tools 是工作區工具 id，ai 是一般 AI 工具 id） */
 var GOALS = [
   {id:'loan', ic:'🏦', t:'申請創業貸款', kw:'貸款 鳳凰 借錢 創業貸款 青創 資金 融資 銀行 申請書 週轉',
-   steps:[['先確認自己符不符合資格', ['loan-eligibility-checker']], ['把開店手續與開辦預算算清楚', ['shop-opening-checklist', 'restaurant-feasibility-calculator']], ['寫申請書與營運計畫', ['phoenix-loan-generator'], ['chatgpt']], ['用銀行的角度自我檢查財務', ['credit-5c-risk-diagnosis']]],
+   steps:[['先確認自己符不符合資格', ['loan-eligibility-checker']], ['把開店手續與開辦預算算清楚', ['shop-opening-checklist', 'restaurant-feasibility-calculator']], ['寫申請書與營運計畫', ['phoenix-loan-generator'], ['chatgpt']], ['估算市場規模寫進營運計畫', ['market-size-estimator']], ['用銀行的角度自我檢查財務', ['credit-5c-risk-diagnosis']]],
    tip:'貸款條件與利率以主管機關與銀行公告為準；營運計畫的數字要自己算過，不要直接用 AI 編的數字。',
    p:'我要申請台灣的微型創業鳳凰貸款，開的是【店型／產業】，在【縣市】，預計開辦費【金額】。請幫我列出營運計畫書要寫的段落，每段提醒我需要準備哪些真實數字，不要幫我編數字。'},
   {id:'shop', ic:'🏪', t:'開一家店', kw:'開店 開業 店面 開幕 營業登記 稅籍 開餐廳 開咖啡店 手搖 小吃 擺攤 選址 店址 開在哪',
@@ -193,7 +194,7 @@ var GOALS = [
    steps:[['先用故事地圖與物流遊戲了解全貌', ['animal-ecommerce-adventure', 'amazon-logistics-game']], ['找關鍵字', ['product-keyword-cloud']], ['寫標題與五點說明', ['product-title-generator', 'amazon-listing-generator']], ['看競品與定價', ['ecommerce-competitor-analyzer', 'amazon-cost-calculator']], ['開廣告、回評論', ['amazon-ppc-advisor', 'amazon-review-reply-generator']], ['整體健檢', ['ecommerce-health-dashboard']]],
    tip:'跨境電商工具多數需要課程序號，請向授課講師索取。'},
   {id:'competitor', ic:'🔍', t:'分析競爭對手', kw:'競品 競爭對手 比價 對手 市場調查 流量',
-   steps:[['商品競品分析', ['ecommerce-competitor-analyzer']], ['判斷要不要跟大廠一起投入', ['boxed-pigs-strategy']], ['網站流量比較', ['traffic-rank-estimator']], ['查公開資料', [], ['perplexity']]]},
+   steps:[['商品競品分析', ['ecommerce-competitor-analyzer']], ['先估市場有多大', ['market-size-estimator']], ['判斷要不要跟大廠一起投入', ['boxed-pigs-strategy']], ['網站流量比較', ['traffic-rank-estimator']], ['查公開資料', [], ['perplexity']]]},
   {id:'customer', ic:'❤️', t:'經營會員與顧客分析', kw:'會員 顧客 rfm 回購 私域 crm 滿意度 問卷 客戶 電子報 edm email 點數 集點 集點卡 會員卡 紅利',
    steps:[['設計會員點數，先算回饋成本', ['member-points-designer']], ['把收到的名片整理成客戶名單', ['business-card-scanner']], ['會員分群與私域流量', ['private-domain-rfm-studio']], ['問卷滿意度分析', ['IPA_Kano']], ['寄會員電子報', ['edm-template-maker']], ['回覆客訴與評論', ['amazon-review-reply-generator']]]},
   {id:'social', ic:'📣', t:'經營社群、寫貼文', kw:'社群 貼文 臉書 fb ig instagram threads 小編 粉專 發文 文案 行銷',
