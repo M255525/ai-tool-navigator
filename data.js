@@ -44,6 +44,7 @@ var T = [
   ['company-digital-transformation-analyzer', '企業數位轉型分析', 'calc', '公司各部門流程盤點、可釋放人力、投資回收期與成熟度', '數位轉型 企業 流程 回收期 公司'],
   ['world-economy-globe', '世界經濟 3D 地圖', 'calc', '61 個經濟體 8 項指標的 3D 地球，看各國經濟與貿易夥伴', '世界 經濟 gdp 出口 國家 貿易'],
   ['staff-shift-planner', '員工排班表', 'calc', '排一週班表，自動排班並檢查勞基法工時、算加班費與人力成本', '排班 班表 輪班 工時 加班 例假 休息日 兼職 工讀 勞基法'],
+  ['crowdfunding-reward-planner', '群眾募資回饋方案試算', 'calc', '群眾募資前先算：每檔回饋方案實拿多少、要募到多少才不虧、達標各賺多少', '群眾募資 集資 募資 回饋方案 早鳥 達標 平台抽成 預購 試水溫'],
   // 發想與策略
   ['business-idea-generator', '商業創意產生器', 'idea', '用關鍵字組合出商業點子，並用五個構面評分', '點子 創意 商業點子 想創業 做什麼生意', 1],
   ['business-model-canvas-generator', '商業模式圖產生器', 'idea', '把想法整理成九宮格商業模式圖', '商業模式 bmc 九宮格 獲利模式'],
@@ -187,7 +188,7 @@ var GOALS = [
   {id:'model', ic:'🧭', t:'整理商業模式與策略', kw:'商業模式 策略 定位 bmc 九宮格 獲利 swot 五力 競爭',
    steps:[['畫出商業模式圖', ['business-model-canvas-generator']], ['找適合的商業模式組合', ['business-model-pattern-studio']], ['想清楚市場、產品、做法', ['where-what-how-strategy-studio']], ['練習 SWOT 分析', ['swot-game']], ['判斷該自己投入還是搭便車', ['boxed-pigs-strategy']], ['把策略寫成一頁 OGSM 並追蹤', ['ogsm-strategy-planner']], ['請不同人物給意見', ['mentors-panel']]]},
   {id:'newprod', ic:'🧪', t:'開發新產品', kw:'新產品 新品 產品開發 改良 痛點 評論 概念 定價 競品',
-   steps:[['從評論與客戶回饋找痛點', ['new-product-dev-system']], ['五層次、定價與競品', ['new-product-strategy-studio', 'ecommerce-competitor-analyzer']], ['用 SCAMPER 改良', ['scamper-thinking-generator']], ['幫新品取名，先篩商標', ['brand-name-checker']]]},
+   steps:[['從評論與客戶回饋找痛點', ['new-product-dev-system']], ['五層次、定價與競品', ['new-product-strategy-studio', 'ecommerce-competitor-analyzer']], ['用 SCAMPER 改良', ['scamper-thinking-generator']], ['幫新品取名，先篩商標', ['brand-name-checker']], ['用群眾募資試水溫，先算回饋方案', ['crowdfunding-reward-planner']]]},
   {id:'ecom', ic:'📦', t:'跨境電商上架（Amazon）', kw:'跨境 電商 amazon 亞馬遜 上架 listing 標題 五點 關鍵字 fba 賣到國外 ppc',
    steps:[['先用故事地圖與物流遊戲了解全貌', ['animal-ecommerce-adventure', 'amazon-logistics-game']], ['找關鍵字', ['product-keyword-cloud']], ['寫標題與五點說明', ['product-title-generator', 'amazon-listing-generator']], ['看競品與定價', ['ecommerce-competitor-analyzer', 'amazon-cost-calculator']], ['開廣告、回評論', ['amazon-ppc-advisor', 'amazon-review-reply-generator']], ['整體健檢', ['ecommerce-health-dashboard']]],
    tip:'跨境電商工具多數需要課程序號，請向授課講師索取。'},
