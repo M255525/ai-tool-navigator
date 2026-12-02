@@ -29,6 +29,7 @@ var T = [
   ['training-certificate-generator', '訓練證書產生器', 'class', '依出席與成績判斷發證，批次印結訓證書、研習證明與核發清冊', '證書 結訓 結業 研習證明 發證 訓練證明 辦訓 清冊', 1],
   ['employer-payroll-cost-calculator', '雇主人事成本試算', 'start', '算出勞健保、職災、勞退、補充保費、年終的真實人事成本', '人事成本 薪水 勞健保 請人 員工 勞退 薪資 加班'],
   ['my-first-shop-sim', '我的第一家店（開店經營模擬）', 'start', '在遊戲裡先開一次店：籌備 6 關、經營 12 個月，每關連到真實工具', '模擬 開店遊戲 經營 練習 創業遊戲'],
+  ['franchise-or-own-shop', '加盟或自己開店評估', 'start', '加盟還是自己開？比較開辦資金、回本期、付給總部的錢，再逐條檢查加盟合約紅旗', '加盟 自己開 自創品牌 加盟金 權利金 保證金 回本 加盟合約 審閱期 總部'],
   // 經營試算與分析
   ['restaurant-feasibility-calculator', '餐飲店經營評估試算', 'calc', '坪效、人事、食材成本與損益兩平，評估一家餐飲店能不能做', '餐廳 餐飲 損益 試算 開餐廳 坪效 成本'],
   ['restaurant-menu-mix-calculator', '餐飲菜單組合收支平衡計算機', 'calc', '每道菜的成本與毛利、菜單工程矩陣、要賣幾份才打平', '菜單 定價 毛利 餐點 損益兩平 叫貨'],
@@ -167,7 +168,7 @@ var GOALS = [
    tip:'貸款條件與利率以主管機關與銀行公告為準；營運計畫的數字要自己算過，不要直接用 AI 編的數字。',
    p:'我要申請台灣的微型創業鳳凰貸款，開的是【店型／產業】，在【縣市】，預計開辦費【金額】。請幫我列出營運計畫書要寫的段落，每段提醒我需要準備哪些真實數字，不要幫我編數字。'},
   {id:'shop', ic:'🏪', t:'開一家店', kw:'開店 開業 店面 開幕 營業登記 稅籍 開餐廳 開咖啡店 手搖 小吃 擺攤 選址 店址 開在哪',
-   steps:[['先在遊戲裡模擬開一次店', ['my-first-shop-sim']], ['挑地點：比區域、街區，再比候選店面', ['shop-site-selector']], ['取店名，先篩商標與撞名', ['brand-name-checker']], ['試算能不能賺錢', ['restaurant-feasibility-calculator', 'restaurant-menu-mix-calculator']], ['算請人要花多少', ['employer-payroll-cost-calculator', 'staff-shift-planner']], ['排出登記到開幕的清單', ['shop-opening-checklist']], ['需要資金就看貸款', ['loan-eligibility-checker', 'phoenix-loan-generator']]],
+   steps:[['先在遊戲裡模擬開一次店', ['my-first-shop-sim']], ['挑地點：比區域、街區，再比候選店面', ['shop-site-selector']], ['決定要加盟還是自己開', ['franchise-or-own-shop']], ['取店名，先篩商標與撞名', ['brand-name-checker']], ['試算能不能賺錢', ['restaurant-feasibility-calculator', 'restaurant-menu-mix-calculator']], ['算請人要花多少', ['employer-payroll-cost-calculator', 'staff-shift-planner']], ['排出登記到開幕的清單', ['shop-opening-checklist']], ['需要資金就看貸款', ['loan-eligibility-checker', 'phoenix-loan-generator']]],
    tip:'法規門檻（稅籍、勞健保、食安）以開店前置清單的規則與主管機關公告為準。',
    p:'我想在【縣市】開一家【店型】，預算【金額】。請用條列幫我想：主要客群、每月固定成本有哪些、開幕前三個月要做的行銷。不確定的數字請標示【請查證】。'},
   {id:'cost', ic:'🧮', t:'算成本、毛利、損益兩平', kw:'成本 毛利 損益 損益兩平 利潤 定價 賺不賺 試算 打平 售價',
