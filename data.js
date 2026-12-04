@@ -146,6 +146,7 @@ var T = [
   ['jetski-cam', '體感水上摩托車', 'game', '雙手當把手騎 3D 水上摩托車', '體感 賽車 遊戲'],
   ['voice-control-game', '聲控大冒險', 'game', '用音量、音高、拍手玩遊戲', '聲控 麥克風 遊戲 唱歌'],
   ['number-tile-game', '數字牌接龍', 'game', '線上數字牌組合桌遊', '數字牌 接龍 桌遊 牌'],
+  ['relax-studio-sim', '舒壓館經營模擬', 'game', '在遊戲裡開一家養生舒壓館：床位、師傅拆帳、儲值、離峰優惠，經營 12 個月', '舒壓館 養生館 按摩 指壓 芳療 經營模擬 遊戲 師傅 抽成 承攬 儲值 創業'],
 ];
 var TOOLS = T.map(function(a){ return {id:a[0], n:a[1], c:a[2], d:a[3], k:a[4].split(' '), lic:!!a[5], url:BASE + a[0] + '/'}; });
 var toolById = {}; TOOLS.forEach(function(t){ toolById[t.id] = t; });
@@ -172,7 +173,7 @@ var GOALS = [
    tip:'貸款條件與利率以主管機關與銀行公告為準；營運計畫的數字要自己算過，不要直接用 AI 編的數字。',
    p:'我要申請台灣的微型創業鳳凰貸款，開的是【店型／產業】，在【縣市】，預計開辦費【金額】。請幫我列出營運計畫書要寫的段落，每段提醒我需要準備哪些真實數字，不要幫我編數字。'},
   {id:'shop', ic:'🏪', t:'開一家店', kw:'開店 開業 店面 開幕 營業登記 稅籍 開餐廳 開咖啡店 手搖 小吃 擺攤 選址 店址 開在哪',
-   steps:[['先在遊戲裡模擬開一次店', ['my-first-shop-sim']], ['挑地點：比區域、街區，再比候選店面', ['shop-site-selector']], ['看中要頂讓的店，估頂讓金值多少', ['shop-takeover-evaluator']], ['決定要加盟還是自己開', ['franchise-or-own-shop']], ['取店名，先篩商標與撞名', ['brand-name-checker']], ['試算能不能賺錢', ['restaurant-feasibility-calculator', 'restaurant-menu-mix-calculator']], ['算請人要花多少', ['employer-payroll-cost-calculator', 'staff-shift-planner']], ['排出登記到開幕的清單', ['shop-opening-checklist']], ['需要資金就看貸款', ['loan-eligibility-checker', 'phoenix-loan-generator']], ['開店後每月健檢，對照預估找問題', ['shop-monthly-checkup']]],
+   steps:[['先在遊戲裡模擬開一次店', ['my-first-shop-sim', 'relax-studio-sim']], ['挑地點：比區域、街區，再比候選店面', ['shop-site-selector']], ['看中要頂讓的店，估頂讓金值多少', ['shop-takeover-evaluator']], ['決定要加盟還是自己開', ['franchise-or-own-shop']], ['取店名，先篩商標與撞名', ['brand-name-checker']], ['試算能不能賺錢', ['restaurant-feasibility-calculator', 'restaurant-menu-mix-calculator']], ['算請人要花多少', ['employer-payroll-cost-calculator', 'staff-shift-planner']], ['排出登記到開幕的清單', ['shop-opening-checklist']], ['需要資金就看貸款', ['loan-eligibility-checker', 'phoenix-loan-generator']], ['開店後每月健檢，對照預估找問題', ['shop-monthly-checkup']]],
    tip:'法規門檻（稅籍、勞健保、食安）以開店前置清單的規則與主管機關公告為準。',
    p:'我想在【縣市】開一家【店型】，預算【金額】。請用條列幫我想：主要客群、每月固定成本有哪些、開幕前三個月要做的行銷。不確定的數字請標示【請查證】。'},
   {id:'cost', ic:'🧮', t:'算成本、毛利、損益兩平', kw:'成本 毛利 損益 損益兩平 利潤 定價 賺不賺 試算 打平 售價',
@@ -229,7 +230,7 @@ var GOALS = [
   {id:'teach', ic:'🏫', t:'上課互動', kw:'上課 教學 學生 課堂 點名 分組 搶答 投票 測驗 互動 講師 老師 互評 互相評分 上台報告',
    steps:[['掃碼簽到', ['attendance-qr']], ['講台上掌握每段時間', ['lecture-teleprompter']], ['暖身：抽籤分組、搶答投票', ['teacher-classroom-helper']], ['讓學生匿名提問', ['classroom-qa-wall']], ['分組活動', ['classroom-auction-game', 'printable-game-maker']], ['上台報告互評', ['peer-review-board']], ['課後測驗：講義出題組卷、分析', ['lecture-quiz-builder']], ['課後查作業與成績', ['practice-submission-lookup', 'exam-score-lookup']]]},
   {id:'teachgame', ic:'🎲', t:'做教具、課堂遊戲', kw:'教具 桌遊 遊戲化 卡牌 賓果 活動設計',
-   steps:[['把題材變成紙上桌遊', ['printable-game-maker']], ['全班手機遊戲', ['classroom-auction-game']], ['模擬經營遊戲', ['my-first-shop-sim', 'social-editor-sim']]]},
+   steps:[['把題材變成紙上桌遊', ['printable-game-maker']], ['全班手機遊戲', ['classroom-auction-game']], ['模擬經營遊戲', ['my-first-shop-sim', 'social-editor-sim', 'relax-studio-sim']]]},
   {id:'trainer', ic:'🎤', t:'當講師接案、整理簡介與課程型錄', kw:'講師 接案 邀課 講師簡介 自我介紹 課程型錄 講師資料表 主持稿 業師 顧問 經歷',
    steps:[['整理講師簡介、資料表與課程型錄', ['instructor-profile-catalog']], ['開課時做招生海報', ['course-poster-maker']], ['排課與現場時間控制', ['lecture-teleprompter']], ['上課互動與簽到', ['teacher-classroom-helper', 'attendance-qr']], ['結訓發證書', ['training-certificate-generator']]],
    tip:'經歷、證照與授課時數請照實填寫；寄給邀課單位前再核對一次。'},
