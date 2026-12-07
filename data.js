@@ -128,6 +128,7 @@ var T = [
   ['food-calorie-tracker', '卡卡日記（拍照卡路里）', 'life', '拍照讓 AI 估卡路里，記錄飲食', '卡路里 減肥 飲食紀錄 熱量'],
   ['expense-tracker-pwa', '隨手記帳', 'life', '手機隨手記帳、看分類報表', '記帳 花費 開銷'],
   ['business-card-scanner', '名片掃描整理器', 'life', '名片照片一次丟進來，自動辨識拆欄位、分產業類別，寫進指定路徑的 Excel', '名片 名片掃描 名片辨識 名片整理 名片管理 客戶名單 聯絡人 通訊錄 ocr 展覽 excel', 1],
+  ['bill-due-reminder', '帳單繳費提醒', 'life', '登記帳單一次，自動排每期到期日、逾期與快到期提醒、記錄繳費，可匯出手機行事曆', '帳單 繳費 到期 提醒 水費 電費 瓦斯 信用卡 房租 保險 訂閱 扣款 月費 忘記繳'],
   // 地圖與休閒
   ['taiwan-temple-festival-calendar', '台灣廟會節慶月曆', 'map', '拖動日期看哪裡有遶境、蜂炮、天燈、中元祭', '廟會 節慶 遶境 媽祖 農曆 蜂炮 天燈'],
   ['taiwan-flower-map', '台灣賞花地圖', 'map', '全年哪裡有什麼花開', '賞花 花季 櫻花 油桐'],
@@ -248,7 +249,7 @@ var GOALS = [
   {id:'food', ic:'🍱', t:'吃什麼、煮什麼、記熱量', kw:'吃什麼 午餐 晚餐 聚餐 食譜 煮 冰箱 熱量 卡路里 減肥',
    steps:[['找吃的', ['food-finder', 'group-dining-decider']], ['用冰箱材料煮', ['fridge-recipe-notes']], ['記熱量', ['food-calorie-tracker']]]},
   {id:'money', ic:'💳', t:'記帳', kw:'記帳 花費 開銷 存錢',
-   steps:[['隨手記帳', ['expense-tracker-pwa']]]},
+   steps:[['隨手記帳', ['expense-tracker-pwa']], ['記得繳帳單、別錯過到期日', ['bill-due-reminder']]]},
   {id:'trip', ic:'🧳', t:'安排出遊', kw:'出遊 旅遊 爬山 露營 賞花 觀星 賞鳥 週末 去哪玩 櫻花 廟會 漁港 海鮮',
    steps:[['看季節去哪裡', ['taiwan-flower-map', 'taiwan-trail-map', 'taiwan-camping-map', 'taiwan-stargazing-map', 'taiwan-bird-atlas', 'taiwan-temple-festival-calendar']], ['漁港當季魚', ['taiwan-fish-atlas']], ['日本賞櫻', ['japan-sakura-season']]]},
   {id:'play', ic:'🎮', t:'玩遊戲、動一動', kw:'遊戲 好玩 體感 運動 動一動 派對',
